@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Ayan Ghosh - Professional CV</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+		rel="stylesheet">
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: 'Poppins', sans-serif;
+			background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+			color: #2c3e50;
+			line-height: 1.5;
+			padding: 20px;
+		}
+
+		.container {
+			max-width: 1200px;
+			margin: 0 auto;
+			background: white;
+			box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+			border-radius: 12px;
+			overflow: hidden;
+			position: relative;
+		}
+
+		/* Print Button */
+		.print-button {
+			position: fixed;
+			top: 30px;
+			right: 30px;
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			color: white;
+			border: none;
+			padding: 15px 30px;
+			border-radius: 50px;
+			font-size: 16px;
+			font-weight: 600;
+			cursor: pointer;
+			box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+			transition: all 0.3s ease;
+			z-index: 1000;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.print-button:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 12px 24px rgba(102, 126, 234, 0.5);
+		}
+
+		.print-button:active {
+			transform: translateY(0);
+		}
+
+		/* Header Section */
+		.header {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			color: white;
+			padding: 35px 30px;
+			text-align: center;
+		}
+
+		.profile-image {
+			width: 140px;
+			height: 140px;
+			border-radius: 50%;
+			border: 5px solid white;
+			background: #f0f0f0;
+			margin: 0 auto 15px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 50px;
+			color: #667eea;
+			font-weight: 700;
+			box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+		}
+
+		.header h1 {
+			font-size: 36px;
+			font-weight: 700;
+			margin-bottom: 8px;
+			letter-spacing: 1.5px;
+		}
+
+		.objective {
+			font-size: 14px;
+			font-weight: 400;
+			max-width: 800px;
+			margin: 0 auto;
+			line-height: 1.6;
+			opacity: 0.95;
+		}
+
+		/* Main Content */
+		.main-content {
+			display: grid;
+			grid-template-columns: 1.2fr 1fr;
+			gap: 30px;
+			padding: 35px 30px;
+		}
+
+		/* Section Styles */
+		.section {
+			margin-bottom: 25px;
+		}
+
+		.section-title {
+			font-size: 20px;
+			font-weight: 700;
+			color: #667eea;
+			margin-bottom: 15px;
+			padding-bottom: 8px;
+			border-bottom: 3px solid #667eea;
+			display: inline-block;
+			letter-spacing: 0.5px;
+		}
+
+		/* Education Timeline */
+		.education-item {
+			position: relative;
+			padding-left: 25px;
+			margin-bottom: 18px;
+			border-left: 2px solid #e0e0e0;
+		}
+
+		.education-item::before {
+			content: '';
+			position: absolute;
+			left: -6px;
+			top: 4px;
+			width: 10px;
+			height: 10px;
+			background: #667eea;
+			border-radius: 50%;
+		}
+
+		.education-item h3 {
+			font-size: 15px;
+			font-weight: 700;
+			color: #2c3e50;
+			margin-bottom: 3px;
+			line-height: 1.4;
+		}
+
+		.education-item .institution {
+			font-size: 12px;
+			font-weight: 500;
+			color: #7f8c8d;
+			margin-bottom: 2px;
+		}
+
+		.education-item .percentage {
+			font-size: 12px;
+			font-weight: 600;
+			color: #667eea;
+		}
+
+		/* Professional Qualifications */
+		.qual-item {
+			background: #f8f9fa;
+			padding: 12px 15px;
+			margin-bottom: 10px;
+			border-radius: 8px;
+			border-left: 4px solid #764ba2;
+		}
+
+		.qual-item h3 {
+			font-size: 14px;
+			font-weight: 600;
+			color: #2c3e50;
+			margin-bottom: 3px;
+			line-height: 1.4;
+		}
+
+		.qual-item .details {
+			font-size: 11px;
+			font-weight: 500;
+			color: #7f8c8d;
+		}
+
+		.achievement {
+			display: inline-block;
+			background: #667eea;
+			color: white;
+			padding: 3px 12px;
+			border-radius: 12px;
+			font-size: 11px;
+			font-weight: 600;
+			margin-top: 4px;
+		}
+
+		/* Skills */
+		.skills-grid {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 8px;
+		}
+
+		.skill-item {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			color: white;
+			padding: 10px 14px;
+			border-radius: 8px;
+			font-size: 12px;
+			text-align: center;
+			font-weight: 600;
+			box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+		}
+
+		/* Interests & Hobbies */
+		.interest-list {
+			list-style: none;
+		}
+
+		.interest-list li {
+			padding: 7px 0;
+			padding-left: 20px;
+			position: relative;
+			font-size: 12px;
+			font-weight: 500;
+			line-height: 1.4;
+		}
+
+		.interest-list li::before {
+			content: '▸';
+			position: absolute;
+			left: 0;
+			color: #667eea;
+			font-weight: bold;
+			font-size: 14px;
+		}
+
+		/* Contact Info */
+		.contact-item {
+			display: flex;
+			align-items: flex-start;
+			margin-bottom: 10px;
+			font-size: 12px;
+			font-weight: 500;
+			line-height: 1.4;
+		}
+
+		.contact-icon {
+			min-width: 25px;
+			font-size: 16px;
+			color: #667eea;
+			margin-right: 8px;
+		}
+
+		/* Declaration */
+		.declaration {
+			background: #f8f9fa;
+			padding: 20px 30px;
+			text-align: center;
+			font-size: 11px;
+			color: #7f8c8d;
+			font-style: italic;
+			font-weight: 500;
+			border-top: 1px solid #e0e0e0;
+		}
+
+		/* Print Styles */
+		@media print {
+			@page {
+				size: A4;
+				margin: 0;
+			}
+
+			body {
+				background: white;
+				padding: 0;
+				margin: 0;
+			}
+
+			.container {
+				box-shadow: none;
+				border-radius: 0;
+				max-width: 100%;
+				margin: 0;
+			}
+
+			.print-button {
+				display: none !important;
+			}
+
+			.header {
+				padding: 25px 20px;
+				page-break-after: avoid;
+			}
+
+			.profile-image {
+				width: 120px;
+				height: 120px;
+				font-size: 45px;
+				border: 4px solid white;
+			}
+
+			.header h1 {
+				font-size: 32px;
+				margin-bottom: 6px;
+			}
+
+			.objective {
+				font-size: 12px;
+				line-height: 1.5;
+			}
+
+			.main-content {
+				padding: 25px 20px;
+				gap: 25px;
+			}
+
+			.section {
+				margin-bottom: 20px;
+				page-break-inside: avoid;
+			}
+
+			.section-title {
+				font-size: 18px;
+				margin-bottom: 12px;
+				padding-bottom: 6px;
+			}
+
+			.education-item {
+				margin-bottom: 15px;
+			}
+
+			.education-item h3 {
+				font-size: 14px;
+			}
+
+			.education-item .institution,
+			.education-item .percentage {
+				font-size: 11px;
+			}
+
+			.qual-item {
+				padding: 10px 12px;
+				margin-bottom: 8px;
+			}
+
+			.qual-item h3 {
+				font-size: 13px;
+			}
+
+			.qual-item .details {
+				font-size: 10px;
+			}
+
+			.skills-grid {
+				gap: 6px;
+			}
+
+			.skill-item {
+				padding: 8px 12px;
+				font-size: 11px;
+			}
+
+			.interest-list li {
+				padding: 5px 0;
+				padding-left: 18px;
+				font-size: 11px;
+			}
+
+			.contact-item {
+				margin-bottom: 8px;
+				font-size: 11px;
+			}
+
+			.contact-icon {
+				font-size: 14px;
+				min-width: 22px;
+			}
+
+			.declaration {
+				padding: 15px 20px;
+				font-size: 10px;
+			}
+		}
+
+		/* Responsive Design */
+		@media (max-width: 768px) {
+			.print-button {
+				top: 15px;
+				right: 15px;
+				padding: 12px 20px;
+				font-size: 14px;
+			}
+
+			.header {
+				padding: 30px 20px;
+			}
+
+			.header h1 {
+				font-size: 28px;
+			}
+
+			.profile-image {
+				width: 130px;
+				height: 130px;
+				font-size: 45px;
+			}
+
+			.main-content {
+				grid-template-columns: 1fr;
+				padding: 25px 20px;
+			}
+
+			.skills-grid {
+				grid-template-columns: 1fr;
+			}
+
+			.section-title {
+				font-size: 18px;
+			}
+
+			.declaration {
+				padding: 18px;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<!-- Print Button -->
+	<button class="print-button" onclick="window.print()">
+		<span>🖨️</span>
+		<span>Print CV</span>
+	</button>
+
+	<div class="container">
+		<!-- Header Section -->
+		<div class="header">
+			<div class="profile-image"
+				style="background: url(src/ayan_profile.jpg); background-position: center; background-size: contain;">
+			</div>
+			<h1>AYAN GHOSH</h1>
+			<p class="objective">Self-motivated and achievement-oriented postgraduate in Political Science with strong
+				academic background and professional training in Physiotherapy and Activity Therapy. Seeking a
+				growth-oriented opportunity where I can apply my analytical skills, subject knowledge, and commitment to
+				continuous learning to contribute effectively to organizational goals.</p>
+		</div>
+
+		<!-- Main Content -->
+		<div class="main-content">
+			<!-- Left Column -->
+			<div class="left-column">
+				<!-- Education Section -->
+				<div class="section">
+					<h2 class="section-title">Educational Qualifications</h2>
+
+					<div class="education-item">
+						<h3>Master of Arts (M.A.) in Political Science</h3>
+						<p class="institution">Rabindra Bharati University (RBU) — 2024</p>
+						<p class="percentage">Percentage: 68.5%</p>
+					</div>
+
+					<div class="education-item">
+						<h3>Bachelor of Arts (B.A.) in Political Science</h3>
+						<p class="institution">University of Calcutta (C.U.) — 2022</p>
+						<p class="percentage">Percentage: 66.3%</p>
+					</div>
+
+					<div class="education-item">
+						<h3>Higher Secondary (H.S.)</h3>
+						<p class="institution">West Bengal Council of Higher Secondary Education (W.B.C.H.S.E) — 2019
+						</p>
+						<p class="percentage">Percentage: 66.6%</p>
+					</div>
+
+					<div class="education-item">
+						<h3>Secondary (Madhyamik)</h3>
+						<p class="institution">West Bengal Board of Secondary Education (W.B.B.S.E) — 2017</p>
+						<p class="percentage">Percentage: 62.7%</p>
+					</div>
+				</div>
+
+				<!-- Professional Qualifications -->
+				<div class="section">
+					<h2 class="section-title">Professional Qualifications</h2>
+
+					<div class="qual-item">
+						<h3>Certificate in Desktop Publishing</h3>
+						<p class="details">Government of India Recommended Course</p>
+					</div>
+
+					<div class="qual-item">
+						<h3>Diploma in Physiotherapy & Activity Therapy — 2021</h3>
+						<p class="details">B.S.S (Government of India Recommended Course)</p>
+						<span class="achievement">Distinction</span>
+					</div>
+				</div>
+			</div>
+
+			<!-- Right Column -->
+			<div class="right-column">
+				<!-- Skills Section -->
+				<div class="section">
+					<h2 class="section-title">Key Skills</h2>
+					<div class="skills-grid">
+						<div class="skill-item">Exercise Therapy</div>
+						<div class="skill-item">Activity Therapy</div>
+						<div class="skill-item">Computer Knowledge</div>
+						<div class="skill-item">Team Participation</div>
+						<div class="skill-item">Discipline</div>
+						<div class="skill-item">Creative Skills</div>
+					</div>
+				</div>
+
+				<!-- Areas of Interest -->
+				<div class="section">
+					<h2 class="section-title">Areas of Interest</h2>
+					<ul class="interest-list">
+						<li>Indian Mythology</li>
+						<li>Political Thought</li>
+						<li>International Politics</li>
+						<li>Public Administration</li>
+						<li>Activity Therapy</li>
+						<li>General Knowledge Enhancement</li>
+					</ul>
+				</div>
+
+				<!-- Hobbies -->
+				<div class="section">
+					<h2 class="section-title">Hobbies</h2>
+					<ul class="interest-list">
+						<li>Travelling</li>
+						<li>Reading Newspapers</li>
+						<li>Continuous Learning and Self-Development</li>
+					</ul>
+				</div>
+
+				<!-- Contact Information -->
+				<div class="section">
+					<h2 class="section-title">Contact Information</h2>
+					<div class="contact-item">
+						<div class="contact-icon">📍</div>
+						<div>H/I 23, S.L. Sarani, Baguiati, Uttar 24 Parganas, West Bengal – 700159</div>
+					</div>
+					<div class="contact-item">
+						<div class="contact-icon">📞</div>
+						<div>6289732481</div>
+					</div>
+					<div class="contact-item">
+						<div class="contact-icon">📧</div>
+						<div>ayanghosh7614@gmail.com</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Declaration -->
+		<div class="declaration">
+			I hereby declare that the above information is true and correct to the best of my knowledge and belief.
+		</div>
+	</div>
+</body>
+
+</html>
